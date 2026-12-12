@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="app">
+      <form
+        method="post"
+        action="/form"
+        @submit.prevent="submit"
+        @reset="reset"
+      >
+        <input type="text" />
+        <input type="checkbox" v-model="checked" />{{checked}}
+        <button type="submit">Przeslij</button>
+        <button type="reset">reset</button>
+      </form>
+      <a href="www.google.com" @click="handlelink">google</a>
+    </div>
+    <script>
+      const app = Vue.createApp({
+        data() {
+          return {
+            checked: false,
+          };
+        },
+        methods: {
+          handlelink(e) {
+            if (this.checked) {
+              e.preventDefault();
+            }
+          },
+          submit(e) {
+            console.log("submited");
+          },
+          reset(e) {
+            if (this.checked) {
+              return;
+            }
+            e.preventDefault();
+            console.log("reset");
+          },
+        },
+      }).mount("#app");
+    </script>
+  </body>
+</html>

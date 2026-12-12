@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <title>Document</title>
+    <style>
+      .submit {
+        background-color: greenyellow;
+        color: black;
+      }
+      .submit:disabled {
+        background-color: lightgray;
+        color: gray;
+      }
+
+      .form {
+        display: flex;
+        flex-direction: column;
+        width: 12rem;
+      }
+      .form > * {
+        margin: 2px;
+      }
+      .barBackground {
+        background-color: lightgray;
+        height: 10px;
+        width: 12em;
+      }
+      .barProgress {
+        background-color: lime;
+        height: 10px;
+        width: 20%;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <div class="barBackground">
+        <div class="barProgress" :style="{ width: `${Progress}%` }"></div>
+      </div>
+      <form method="post" action="/form" @submit.prevent="submit" class="form">
+        <label>Uzupełnij Dane</label>
+        <input type="text" v-model="text" />
+        <label>Znak: {{text.length}} (Wymagane min. 3)</label>
+        <input type="number" v-model.number="Age" min="0" />
+        <input type="number" v-model="Specialization" />
+        <input type="number" v-model.number="Pay" min="0" />
+
+        <input
+          type="submit"
+          value="Generuj profil"
+          :disabled="!isReady"
+          class="submit"
+        />
+      </form>
+      <div>
+        <label>Podgląd</label>
+        <p>Imie: {{text}}</p>
+        <p>Wiek: {{Age}}</p>
+        <p>Specjalizacja:</p>
+        <p>Stawka: {{Pay}} <span v-if="Pay > 0">PLN</span></p>
+      </div>
+    </div>
+    <script>
+      const app = Vue.createApp({
+        data() {
+          return {
+            text: "",
+            Age: "",
+            Specialization: "",
+            Pay: "",
+            Progress: 0,
+          };
+        },
+        methods: {
+          handlelink(e) {
+            if (this.checked) {
+              e.preventDefault();
+            }
+          },
+          submit(e) {
+            alert("Profil utworzony");
+          },
+          reset(e) {
+            if (this.checked) {
+              return;
+            }
+            e.preventDefault();
+            console.log("reset");
+          },
+          countUpperCaseChars(str) {
+            let count = 0,
+              len = str.length;
+            for (var i = 0; i < len; i++) {
+              if (/[A-Z]/.test(str.charAt(i))) count++;
+            }
+            return count;
+          },
+        },
+        computed: {
+          isReady() {
+            const InputLenght = this.text.length;
+            if (
+              (InputLenght >= 3) &
+              (this.countUpperCaseChars(this.text) > 0)
+            ) {
+              this.Progress += 20;
+              return true;
+            }
+            return false;
+          },
+        },
+      }).mount("#app");
+    </script>
+  </body>
+</html>
