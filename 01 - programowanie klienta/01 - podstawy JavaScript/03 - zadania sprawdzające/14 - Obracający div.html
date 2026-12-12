@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+      }
+      .FunctionButtons {
+        margin-bottom: 1em;
+      }
+      .FunctionButtons>* {
+        margin: 0 1em 0 0;
+      }
+
+      .Object {
+        border: 1px solid black;
+        width: 50px;
+        aspect-ratio: 1;
+        border-left: 1px solid gold;
+      }
+
+      .func
+    </style>
+  </head>
+  <body>
+    <script>
+      const body = document.body;
+
+      const functionButtons = document.createElement("div");
+
+      const degInput = document.createElement("input");
+      degInput.type = "number";
+
+      const startBut = document.createElement("button");
+      startBut.innerText = "Start";
+      const stopBut = document.createElement("button");
+      stopBut.innerText = "Stop";
+
+      const infiniteChk = document.createElement("input");
+
+      functionButtons.append(startBut, stopBut, degInput, infiniteChk);
+
+      functionButtons.classList.add("FunctionButtons");
+
+      infiniteChk.type = "checkbox";
+
+      const Object = document.createElement("div");
+      Object.classList.add("Object");
+
+      body.append(functionButtons);
+      body.append(Object);
+
+      //   Object.style.transform = "rotate(20deg)";
+
+      let RotateInterval;
+
+      let Rotation = 0;
+
+      startBut.onclick = function () {
+        if (!degInput.value) {
+          return;
+        }
+        const RotateValue = Number(degInput.value);
+        const totalIterations = 360 / RotateValue;
+        const InfinityTrue = infiniteChk.checked;
+        let iterations = 0;
+        clearInterval(RotateInterval);
+        RotateInterval = setInterval(function () {
+          Rotation += RotateValue;
+          Object.style.transform = `rotate(${Rotation}deg)`;
+          iterations++;
+
+          if (!InfinityTrue & (totalIterations <= iterations)) {
+            clearInterval(RotateInterval);
+          }
+        }, 1000);
+      };
+
+      stopBut.onclick = function () {
+        clearInterval(RotateInterval);
+      };
+    </script>
+  </body>
+</html>
