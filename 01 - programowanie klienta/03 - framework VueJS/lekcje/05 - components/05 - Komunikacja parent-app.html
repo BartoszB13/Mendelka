@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+    <style>
+      .coffieTable {
+        border: 1px dashed black;
+        margin: 1em;
+        width: 20%;
+        padding: 1em;
+        font-weight: 100;
+      }
+    </style>
+
+    <template id="coffieTemplate">
+      <h1 class="coffieTable">Coffieka☕🍵</h1>
+    </template>
+
+    <title>Document</title>
+  </head>
+  <body>
+
+
+    <!-- NIE SKONCZONE -->
+
+
+    <div id="app">
+      <coffie-table></coffie-table>
+      <coffie-table></coffie-table>
+      <coffie-table></coffie-table>
+    </div>
+    <script>
+      const Table = {
+        template: "#coffieTemplate",
+      };
+
+      const app = Vue.createApp({
+        data() {
+          return {
+            CoffieOrdersInt: 0,
+          };
+        },
+        methods: {},
+        components: {
+          "coffie-table": Table,
+        },
+      }).mount("#app");
+    </script>
+  </body>
+</html>
