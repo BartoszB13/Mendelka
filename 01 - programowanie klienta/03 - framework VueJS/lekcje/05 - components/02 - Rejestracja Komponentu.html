@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <title>Document</title>
+
+    <style>
+      .box1 {
+        color: red;
+        background-color: blue;
+        border: 2px solid yellow;
+      }
+      .box2 {
+        color: red;
+        background-color: lawngreen;
+        border: 2px solid yellow;
+      }
+      .box3 {
+        color: red;
+        background-color: wheat;
+        border: 2px solid yellow;
+      }
+    </style>
+
+    <template id="box">
+      <div>{{ text }}</div>
+    </template>
+  </head>
+  <body>
+    <div id="app">
+      <my-box text="weyo" class="box1"></my-box>
+      <my-box text="323" class="box2"></my-box>
+      <my-box text="54443" class="box3"></my-box>
+    </div>
+
+    <script>
+      const MyBox = {
+        template: "#box",
+        props: ["text"],
+      };
+
+      Vue.createApp({
+        components: {
+          "my-box": MyBox,
+        },
+      }).mount("#app");
+    </script>
+  </body>
+</html>

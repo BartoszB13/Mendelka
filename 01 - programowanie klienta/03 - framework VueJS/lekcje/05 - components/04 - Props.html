@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <title>Document</title>
+
+    <style>
+      .box {
+        border: 1px dashed black;
+        padding: 1em;
+        font-weight: 100;
+        margin: 1em;
+        width: fit-content;
+      }
+
+      #app {
+        display: flex;
+        flex-direction: row;
+      }
+    </style>
+
+    <template id="box">
+      <div>
+        <b><h3>{{text}}</h3></b>
+        <div>
+          <p>Imie; {{name}}</p>
+          <p>Nazwisko; {{surname}}</p>
+          <p>Wiek; {{age}}</p>
+          <p>Zawód; {{prophesy}}</p>
+          <pre>{{JSON.stringify(this.$props, null,5)}}</pre>
+        </div>
+      </div>
+    </template>
+  </head>
+  <body>
+    <div id="app">
+      <my-box
+        text="weyo"
+        name="Jackek"
+        surname="jawoerk"
+        age="34"
+        prophesy="ginekolog"
+        class="box"
+      ></my-box>
+      <my-box
+        text="weyo"
+        name="Jackeewewek"
+        surname="jwewweweawoerk"
+        age="34244"
+        prophesy="ginekolog"
+        class="box"
+      ></my-box>
+      <my-box
+        text="weyo"
+        name="Jackek"
+        surname="jawoerkewqe"
+        age="23323"
+        prophesy="ginekolog lekeke"
+        class="box"
+      ></my-box>
+    </div>
+
+    <script>
+      const MyBox = {
+        template: "#box",
+        props: ["text", "name", "surname", "age", "prophesy"],
+      };
+
+      Vue.createApp({
+        components: {
+          "my-box": MyBox,
+        },
+      }).mount("#app");
+    </script>
+  </body>
+</html>

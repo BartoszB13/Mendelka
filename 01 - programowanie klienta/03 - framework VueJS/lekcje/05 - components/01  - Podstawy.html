@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+    <template id="componentTemplate">
+      <h1>to jest component template</h1>
+    </template>
+
+    <template id="template">
+      <div>
+        <p>{{ dataA }}</p>
+        <p>{{ dataB }}</p>
+      </div>
+    </template>
+
+    <template id="templat1e">
+      <div>
+        <p>{{ this.propA }}</p>
+        <p>{{ this.propB }}</p>
+      </div>
+    </template>
+
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="app">
+      <component-a></component-a>
+      <component-c></component-c>
+      <component-b prop-a="Jan" prop-b="Nowak"></component-b>
+      <component-c prop-a="Jwwwwan" prop-b="Nowwwwak"></component-c>
+    </div>
+    <script>
+      const ComponentA = {
+        template: "<h3>ComponentA</h3>",
+      };
+
+      const ComponentC = {
+        template: "#template",
+
+        props: ["propA", "propB"],
+
+        data() {
+          return {
+            dataA: this.propA,
+            dataB: this.propB,
+          };
+        },
+      };
+
+      const ComponentB = {
+        template: "#templat1e",
+
+        props: ["propA", "propB"],
+
+        data() {
+          return {
+            a: "dane komponentu AAA",
+            b: "dane komponentu BBB",
+          };
+        },
+
+        methods: {},
+      };
+
+      const app = Vue.createApp({
+        data() {
+          return {};
+        },
+        methods: {},
+        components: {
+          "component-a": ComponentA,
+          "component-b": ComponentB,
+          "component-c": ComponentC,
+        },
+      }).mount("#app");
+    </script>
+  </body>
+</html>

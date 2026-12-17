@@ -1,0 +1,29 @@
+<h1>Index</h1>
+
+<button onclick="showAddDirectoryDialog()">Prześlij Folder</button>
+
+<dialog id="addDirectoryDialog">
+  <label>Dodaj Folder</label>
+  <form method="get" action="/addDirectory">
+    <input name="newDirectoryName" type="text" />
+    <button type="submit">Utwórz folder</button>
+  </form>
+</dialog>
+
+<button onclick="addTextDialog()">Prześlij Plik tektstowy</button>
+
+<dialog id="addTextDialog">
+  <label>Dodaj Plik tektstowy</label>
+  <form method="get" action="/addText">
+    <input name="newTextName" type="text" />
+    <button type="submit">Utwórz Plik tektstowy</button>
+  </form>
+</dialog>
+
+<div id="folders">
+    
+</div>
+
+<div id="files">
+
+</div>
