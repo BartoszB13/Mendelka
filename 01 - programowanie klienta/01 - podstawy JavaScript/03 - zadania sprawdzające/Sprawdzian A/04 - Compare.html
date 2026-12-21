@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      function Compare(a, b, c) {
+        const Numvers = [a, b, c];
+        let duplicates = [];
+        let Avarage = true;
+        console.log(Numvers);
+        let sum = 0;
+        let MaxNumber = Numvers[0];
+        let MinNumber = Numvers[0];
+
+        for (let index = 0; index <= 2; index++) {
+          duplicates.push(Numvers[index]);
+          if (duplicates.indexOf(Numvers[index]) != -1) {
+            Avarage = false;
+          }
+          if (Number(Numvers[index]) > MaxNumber) {
+            MaxNumber = Numvers[index];
+          }
+          if (Numvers[index] < MinNumber) {
+            MinNumber = Numvers[index];
+          }
+          sum += Numvers[index];
+        }
+        if (Avarage) {
+          console.log(`Srednia ${sum / 3}`);
+        }
+        if (!Avarage) {
+          console.log("Co najmniej 2 rowne");
+        }
+        console.log(MaxNumber, MinNumber);
+      }
+
+      Compare(34, 34, 12);
+    </script>
+  </body>
+</html>

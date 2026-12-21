@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      #div {
+        width: 100px;
+        margin-top: 3em;
+        aspect-ratio: 1;
+        border: 3px solid black;
+        border-radius: 10px 50px 3px 0px;
+      }
+
+      body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      const RotInput = document.createElement("input");
+      RotInput.type = Number;
+
+      const RotStart = document.createElement("button");
+      RotStart.innerText = "start";
+
+      const RotStop = document.createElement("button");
+      RotStop.innerText = "stop";
+
+      const RotInfinit = document.createElement("input");
+      RotInfinit.type = "checkbox";
+
+      const div = document.createElement("div");
+      div.id = "div";
+
+      const FunctionButtonContainers = document.createElement("div");
+      FunctionButtonContainers.append(RotInput, RotInfinit, RotStart, RotStop);
+
+      document.body.append(FunctionButtonContainers, div);
+
+      let RotateInterval;
+
+      let Rotate = 0;
+      RotStart.onclick = function () {
+        clearInterval(RotateInterval);
+
+        let RotateValue = Number(RotInput.value);
+        if (RotateValue < 0) {
+          return;
+        }
+
+        const RotateCounts = 360 / RotateValue;
+        console.log(RotateCounts);
+
+        let rorateCount = 0;
+
+        const IfInfinite = RotInfinit.checked;
+
+        RotateInterval = setInterval(function () {
+          Rotate += RotateValue;
+          console.log(Rotate);
+
+          div.style.transform = `rotate(${Rotate}deg)`;
+
+          rorateCount++;
+
+          if (!IfInfinite & (rorateCount >= RotateCounts)) {
+            clearInterval(RotateInterval);
+          }
+        }, 500);
+      };
+
+      RotStop.onclick = function () {
+        clearInterval(RotateInterval);
+      };
+    </script>
+  </body>
+</html>

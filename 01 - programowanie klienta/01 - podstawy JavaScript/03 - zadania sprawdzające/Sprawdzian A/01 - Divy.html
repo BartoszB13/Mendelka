@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .box {
+        width: 50px;
+        margin: 1em;
+        aspect-ratio: 1;
+        background-color: gray;
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      const body = document.body;
+
+      const colorPool = ["red", "green", "yellow", "black"];
+
+      function randomInt(maxValue) {
+        let randomInt = Math.floor(Math.random() * maxValue);
+
+        return randomInt;
+      }
+
+      console.log(document.getElementsByTagName("div"));
+      let chuj = [];
+      for (let divIndex = 0; divIndex < 7; divIndex++) {
+        let div = document.createElement("div");
+        div.classList.add("box");
+
+        div.onclick = function () {
+          if (div.style.backgroundColor != "gray") {
+            let gnat = document.getElementsByTagName("div");
+
+            for (const element of gnat) {
+              element.style.backgroundColor = "gray";
+            }
+            console.log(gnat);
+            return;
+          }
+          div.style.backgroundColor = colorPool[randomInt(4)];
+        };
+        body.append(div);
+      }
+    </script>
+  </body>
+</html>
