@@ -11,41 +11,55 @@
         margin: 1em;
         width: 20%;
         padding: 1em;
+      }
+      h1,
+      h4 {
         font-weight: 100;
       }
     </style>
 
-    <template id="coffieTemplate">
-      <h1 class="coffieTable">Coffieka☕🍵</h1>
+    <template id="template">
+      <div class="coffieTable">
+        <h1>Coffieka☕🍵</h1>
+        <!-- Display the current count here -->
+        <h4>Liczba kaw: {{ propX }}</h4>
+        <div>
+          <span v-for="n in propX" :key="n">☕</span>
+        </div>
+
+        <pre>{{ JSON.stringify($props, null, 5) }}</pre>
+      </div>
     </template>
 
     <title>Document</title>
   </head>
   <body>
-
-
-    <!-- NIE SKONCZONE -->
-
-
     <div id="app">
-      <coffie-table></coffie-table>
-      <coffie-table></coffie-table>
-      <coffie-table></coffie-table>
+      <componentse v-bind:prop-x="x"></componentse>
+      <componentse v-bind:prop-x="x"></componentse>
+      <componentse v-bind:prop-x="x"></componentse>
+      <button @click="add">Zamow</button>
     </div>
     <script>
-      const Table = {
-        template: "#coffieTemplate",
+      const coffieTable = {
+        template: "#template",
+
+        props: ["propX"],
       };
 
       const app = Vue.createApp({
         data() {
           return {
-            CoffieOrdersInt: 0,
+            x: 0,
           };
         },
-        methods: {},
+        methods: {
+          add() {
+            this.x = this.x + 1;
+          },
+        },
         components: {
-          "coffie-table": Table,
+          componentse: coffieTable,
         },
       }).mount("#app");
     </script>
