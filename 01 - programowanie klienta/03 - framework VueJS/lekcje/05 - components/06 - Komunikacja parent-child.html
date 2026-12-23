@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <style>
+      .container {
+        border: 1px dashed black;
+        margin: 1em;
+        padding: 1em;
+      }
+      h1,
+      h4 {
+        font-weight: 100;
+      }
+      .table-component {
+        background-color: red;
+        padding: 1em;
+        margin-bottom: 0.5em;
+        color: white;
+      }
+    </style>
+    <template id="template">
+      <div class="table-component">
+        <h1>{{ statusStolika }}</h1>
+        <div>{{ gosc }} {{ godzina }}</div>
+        <pre>{{ JSON.stringify($props, null, 5) }}</pre>
+      </div>
+    </template>
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="app" class="container">
+      <table-component
+        :gosc="Gosc"
+        :godzina="godzina"
+        :status-stolika="statusStolika"
+      ></table-component>
+      <table-component
+        :gosc="Gosc"
+        :godzina="godzina"
+        :status-stolika="statusStolika"
+      ></table-component>
+      <table-component
+        :gosc="Gosc"
+        :godzina="godzina"
+        :status-stolika="statusStolika"
+      ></table-component>
+      <button @click="Reserve">Rezerwuj te stoliki</button>
+    </div>
+
+    <script>
+      const component1 = {
+        template: "#template",
+
+        props: {
+          gosc: "brak",
+          godzina: "--:--",
+          statusStolika: "Wolny",
+        },
+      };
+
+      const app = Vue.createApp({
+        data() {
+          return {
+            Gosc: "brak",
+            godzina: "--:--",
+            statusStolika: "Wolny",
+            Reserved: false,
+          };
+        },
+        methods: {
+          Reserve() {
+            if (!this.Reserved) {
+              this.Gosc = "Anna 4os";
+              this.godzina = "20:00";
+              this.statusStolika = "Zarezerowany";
+
+              this.Reserved = true;
+            }
+            return;
+          },
+        },
+        components: {
+          tableComponent: component1,
+        },
+      }).mount("#app");
+    </script>
+  </body>
+</html>
