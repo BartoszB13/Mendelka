@@ -1,4 +1,1 @@
-#SAPER
-
-Mini Projekt Saper,
-Popularna gra napisana w vanila JS
+Repozytorium do zadan szkolnych 😍😎😎
